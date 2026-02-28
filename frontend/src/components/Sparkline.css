@@ -1,0 +1,45 @@
+/* ── Sparkline ────────────────────────────────────────── */
+.sparkline-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.sparkline-svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 44px;
+}
+
+/* Pulsing dot on latest value */
+.sparkline-dot {
+  opacity: 0;
+  transition: opacity 0.4s ease 1.2s;
+}
+
+.sparkline-dot--visible {
+  opacity: 1;
+  animation: sparkPulse 2s ease-in-out infinite;
+}
+
+@keyframes sparkPulse {
+  0%,
+  100% {
+    r: 3;
+    opacity: 1;
+  }
+  50% {
+    r: 4.5;
+    opacity: 0.7;
+  }
+}
+
+/* Tiny label below chart */
+.sparkline-range {
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: #3b4f6b;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,270 @@
+/* ── Net-Zero Progress Section ────────────────────────── */
+.netzero {
+  margin-top: 48px;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(100, 200, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px 28px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.netzero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #34d399, #38bdf8, #818cf8);
+  opacity: 0.7;
+  border-radius: 16px 16px 0 0;
+}
+
+/* Header */
+.netzero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.netzero-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #34d399, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.netzero-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.netzero-target-badge {
+  background: rgba(56, 189, 248, 0.10);
+  color: #38bdf8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+/* Body: stat + bar */
+.netzero-body {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+/* Big stat on the left */
+.netzero-stat {
+  flex-shrink: 0;
+  text-align: center;
+  min-width: 130px;
+}
+
+.netzero-big-pct {
+  font-size: 3.4rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #34d399, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.netzero-big-unit {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #34d399;
+  margin-left: 2px;
+}
+
+.netzero-stat-label {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.netzero-stat-sub {
+  margin: 3px 0 0;
+  font-size: 0.7rem;
+  color: #475569;
+}
+
+/* Progress bar area */
+.netzero-bar-area {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Track */
+.netzero-track {
+  height: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(100, 200, 255, 0.06);
+}
+
+/* Fill */
+.netzero-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #059669, #34d399, #38bdf8);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.25);
+}
+
+/* Shimmer animation on the fill */
+.netzero-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  animation: shimmer 2.4s ease-in-out infinite 1.6s;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+.netzero-fill-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0f172a;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+/* Scale ticks below bar */
+.netzero-scale {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 2px 0;
+  font-size: 0.6rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Milestones row */
+.netzero-milestones {
+  position: relative;
+  height: 42px;
+  margin-top: 10px;
+}
+
+.netzero-ms {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.ms-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #334155;
+  border: 2px solid #475569;
+  transition: all 0.4s ease;
+}
+
+.ms-done .ms-dot {
+  background: #34d399;
+  border-color: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+}
+
+.ms-current .ms-dot {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  animation: currentPulse 2s ease-in-out infinite;
+}
+
+@keyframes currentPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
+  }
+}
+
+.ms-text {
+  font-size: 0.58rem;
+  color: #64748b;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ms-done .ms-text {
+  color: #94a3b8;
+}
+
+.ms-current .ms-text {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+/* Dominance sub-text */
+.netzero-dominance-text {
+  margin: 18px 0 0;
+  font-size: 0.74rem;
+  color: #475569;
+  font-style: italic;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .netzero-body {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .netzero-stat {
+    text-align: left;
+  }
+
+  .netzero-big-pct {
+    font-size: 2.6rem;
+  }
+
+  .netzero-milestones {
+    display: none;
+  }
+}

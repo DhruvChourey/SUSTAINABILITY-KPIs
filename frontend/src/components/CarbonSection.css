@@ -1,0 +1,42 @@
+/* ── Carbon Section ────────────────────────────────── */
+.carbon-section {
+  margin-top: 48px;
+}
+
+.carbon-section-title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #34d399, #2dd4bf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.carbon-section-subtitle {
+  margin: 6px 0 28px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.carbon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 900px) {
+  .carbon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .carbon-grid {
+    grid-template-columns: 1fr;
+  }
+  .carbon-section-title {
+    font-size: 1.4rem;
+  }
+}

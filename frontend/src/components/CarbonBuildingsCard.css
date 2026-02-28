@@ -1,0 +1,204 @@
+/* ── Buildings Card ────────────────────────────────────── */
+.buildings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.building-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.building-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.building-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.building-name {
+  color: #d1fae5;
+  font-weight: 600;
+  flex: 1;
+}
+
+.building-tonnes {
+  color: #6ee7b7;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* Bar */
+.building-bar-track {
+  height: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(52, 211, 153, 0.06);
+}
+
+.building-bar-fill {
+  height: 100%;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #059669, #34d399);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  min-width: 0;
+  animation: barGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: left;
+  position: relative;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.15);
+}
+
+.building-bar-fill::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+  animation: barShimmer 2.6s ease-in-out infinite 1.4s;
+}
+
+@keyframes barGrow {
+  from { max-width: 0; }
+  to   { max-width: 100%; }
+}
+
+@keyframes barShimmer {
+  0%   { left: -60%; }
+  100% { left: 120%; }
+}
+
+.building-bar-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #064e3b;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Pie Chart Section ─────────────────────────────────── */
+.pie-section {
+  margin-top: 10px;
+  padding: 12px 12px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(52, 211, 153, 0.06);
+  border-radius: 10px;
+}
+
+.pie-heading {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(110, 231, 183, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.pie-layout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pie-chart-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pie-svg {
+  display: block;
+  cursor: pointer;
+}
+
+.pie-svg path {
+  cursor: pointer;
+}
+
+/* Tooltip floating above chart */
+.pie-tooltip {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #94a3b8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 20;
+  animation: tipIn 0.2s ease-out both;
+}
+
+@keyframes tipIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Legend */
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+  padding: 3px 0;
+  transition: opacity 0.25s ease;
+}
+
+.legend-item:not(.legend-active) {
+  opacity: 0.55;
+}
+
+.legend-item.legend-active,
+.pie-chart-wrap:not(:hover) ~ .pie-legend .legend-item {
+  opacity: 1;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #d1fae5;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-pct {
+  font-size: 0.72rem;
+  font-weight: 800;
+}

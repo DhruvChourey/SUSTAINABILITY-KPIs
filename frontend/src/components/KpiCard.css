@@ -1,0 +1,183 @@
+/* ── KPI Card ─────────────────────────────────────────── */
+.kpi-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(100, 200, 255, 0.08);
+  border-radius: 16px;
+  padding: 28px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+  opacity: 0.7;
+  border-radius: 16px 16px 0 0;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(56, 189, 248, 0.12);
+}
+
+/* Title */
+.kpi-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* Value row */
+.kpi-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.kpi-value {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1.1;
+}
+
+.kpi-unit {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Tiny arrow beside the value */
+.kpi-value-arrow {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-left: 2px;
+}
+.arrow-improved { color: #34d399; }
+.arrow-worsened { color: #f87171; }
+
+/* ── Trend insight block ────────────────────────────────── */
+.kpi-trend-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Trend badge */
+.kpi-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.trend-improved {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
+
+.trend-worsened {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+.trend-arrow {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.trend-pct {
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+}
+
+.trend-text {
+  font-weight: 500;
+  opacity: 0.8;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+/* Sustainability sub-label */
+.kpi-trend-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+}
+
+.label-improved { color: rgba(52, 211, 153, 0.55); }
+.label-worsened { color: rgba(248, 113, 113, 0.55); }
+
+.trend-label-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.label-improved .trend-label-dot { background: #34d399; }
+.label-worsened .trend-label-dot { background: #f87171; }
+
+/* ── Sparkline section ──────────────────────────────────── */
+.kpi-sparkline-section {
+  margin-top: 4px;
+  padding: 10px 12px 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(100, 200, 255, 0.05);
+  border-radius: 10px;
+}
+
+.sparkline-heading {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+/* Description */
+.kpi-description {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Formula */
+.kpi-formula {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(100, 200, 255, 0.06);
+  font-size: 0.7rem;
+  color: #475569;
+}
+
+.formula-label {
+  font-weight: 700;
+  color: #64748b;
+}

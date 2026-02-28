@@ -1,0 +1,43 @@
+/* ── ROI Card extras ────────────────────────────────────── */
+.roi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  background: rgba(202, 159, 63, 0.08);
+  border: 1px solid rgba(202, 159, 63, 0.15);
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #e2c872;
+  width: fit-content;
+  letter-spacing: 0.02em;
+}
+
+.roi-badge strong {
+  font-weight: 900;
+  color: #34d399;
+}
+
+.roi-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.roi-badge-dot::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.35);
+  animation: roiPulse 2s ease-in-out infinite;
+}
+
+@keyframes roiPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.9); opacity: 0; }
+}

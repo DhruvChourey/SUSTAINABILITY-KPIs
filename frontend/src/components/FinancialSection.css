@@ -1,0 +1,170 @@
+/* ── Financial Section ──────────────────────────────────── */
+.financial-section {
+  margin-top: 48px;
+}
+
+.financial-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.financial-header-left {
+  flex: 1;
+  min-width: 220px;
+}
+
+.financial-section-title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ca9f3f, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.financial-section-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* ── Mode Toggle ─────────────────────────────────────── */
+.fin-mode-toggle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.fin-mode-toggle {
+  position: relative;
+  display: flex;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.fin-toggle-btn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+.fin-toggle-btn:hover {
+  color: #cbd5e1;
+}
+
+.fin-toggle-btn.active {
+  color: #fff;
+}
+
+.fin-toggle-btn.ai-active {
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+}
+
+.fin-toggle-btn.std-active {
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.30);
+}
+
+.toggle-icon {
+  font-size: 0.85rem;
+}
+
+/* Sliding background pill */
+.toggle-slider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 2px);
+  height: calc(100% - 6px);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.12));
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.08);
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              background 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  z-index: 1;
+}
+
+.toggle-slider.slider-right {
+  left: calc(50% - 1px);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(202, 159, 63, 0.10));
+  border-color: rgba(251, 191, 36, 0.18);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.06);
+}
+
+.fin-mode-note {
+  margin: 0;
+  font-size: 0.68rem;
+  color: #64748b;
+  font-style: italic;
+  text-align: right;
+  max-width: 320px;
+}
+
+/* ── Grid & Card entrance animation ────────────────── */
+.financial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  animation: finGridFadeIn 0.5s ease-out both;
+}
+
+@keyframes finGridFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle border tint when in standard mode */
+.financial-grid.mode-standard .fin-card {
+  border-color: rgba(251, 191, 36, 0.10);
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 900px) {
+  .financial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .financial-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fin-mode-toggle-wrap {
+    align-items: flex-start;
+  }
+  .fin-mode-note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .financial-grid {
+    grid-template-columns: 1fr;
+  }
+  .financial-section-title {
+    font-size: 1.4rem;
+  }
+}

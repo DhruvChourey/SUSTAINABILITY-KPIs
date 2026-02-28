@@ -1,0 +1,118 @@
+/* ── Payback Card extras ────────────────────────────────── */
+.fin-unit {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(226, 200, 114, 0.6);
+}
+
+.payback-fast {
+  color: #34d399 !important;
+  text-shadow: 0 0 14px rgba(52, 211, 153, 0.2);
+}
+
+/* Bar section */
+.payback-bar-section {
+  margin-top: 2px;
+}
+
+.payback-bar-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(226, 200, 114, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.payback-bar-track {
+  position: relative;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 7px;
+  overflow: visible;
+  border: 1px solid rgba(202, 159, 63, 0.08);
+}
+
+.payback-bar-fill {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.bar-fast {
+  background: linear-gradient(90deg, #059669, #34d399);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.15);
+}
+
+.bar-slow {
+  background: linear-gradient(90deg, #ca9f3f, #e2c872);
+  box-shadow: 0 0 12px rgba(202, 159, 63, 0.15);
+}
+
+.payback-bar-fill::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+  animation: pbShimmer 2.6s ease-in-out infinite 1.6s;
+}
+
+@keyframes pbShimmer {
+  0%   { left: -60%; }
+  100% { left: 120%; }
+}
+
+/* Marker */
+.payback-bar-marker {
+  position: absolute;
+  top: -3px;
+  transform: translateX(-50%);
+  transition: left 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marker-label {
+  display: block;
+  background: #1e293b;
+  border: 1px solid rgba(202, 159, 63, 0.2);
+  color: #e2c872;
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  position: relative;
+  top: -18px;
+}
+
+/* Axis */
+.payback-bar-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: rgba(226, 200, 114, 0.25);
+}
+
+/* Fast badge */
+.payback-fast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  background: rgba(52, 211, 153, 0.06);
+  border: 1px solid rgba(52, 211, 153, 0.12);
+  border-radius: 8px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #34d399;
+  width: fit-content;
+  animation: fastBadgeFade 0.5s ease-out 1.2s both;
+}
+
+@keyframes fastBadgeFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,118 @@
+/* ── Carbon Intensity card extras ──────────────────────── */
+
+/* Toggle switch */
+.intensity-toggle {
+  display: flex;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(52, 211, 153, 0.10);
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+
+.toggle-btn {
+  all: unset;
+  padding: 5px 12px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: rgba(148, 163, 184, 0.6);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.toggle-btn:hover {
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.toggle-btn.toggle-active {
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  box-shadow: inset 0 0 8px rgba(52, 211, 153, 0.08);
+}
+
+.toggle-btn.toggle-active--no-solar {
+  background: rgba(248, 113, 113, 0.10);
+  color: #fca5a5;
+  box-shadow: inset 0 0 8px rgba(248, 113, 113, 0.08);
+}
+
+/* Animated no-solar value */
+.value-no-solar {
+  color: #fca5a5 !important;
+  text-shadow: 0 0 12px rgba(248, 113, 113, 0.2);
+}
+
+/* Warning message */
+.intensity-warning {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.06);
+  border: 1px solid rgba(248, 113, 113, 0.12);
+  border-radius: 8px;
+  line-height: 1.5;
+  animation: warningFade 0.4s ease-out both;
+}
+
+@keyframes warningFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Emission factor tooltip */
+.intensity-factor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(110, 231, 183, 0.45);
+  padding: 4px 10px;
+  background: rgba(52, 211, 153, 0.04);
+  border-radius: 6px;
+  cursor: default;
+  width: fit-content;
+}
+
+.factor-icon {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* Tooltip on hover */
+.intensity-factor::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 230px;
+  padding: 8px 12px;
+  background: #1e293b;
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.5;
+  border-radius: 8px;
+  border: 1px solid rgba(52, 211, 153, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.intensity-factor:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}

@@ -1,0 +1,225 @@
+/* ── Shared carbon card styles ─────────────────────────── */
+.carbon-card {
+  background: linear-gradient(145deg, #132a1e, #0b1a12);
+  border: 1px solid rgba(52, 211, 153, 0.10);
+  border-radius: 16px;
+  padding: 26px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carbon-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #059669, #34d399, #2dd4bf);
+  opacity: 0.7;
+  border-radius: 16px 16px 0 0;
+}
+
+.carbon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(52, 211, 153, 0.10);
+}
+
+.carbon-card-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.carbon-card-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6ee7b7;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* Value row (shared) */
+.carbon-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.carbon-value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #ecfdf5;
+  line-height: 1.1;
+}
+
+.carbon-unit {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4ade80;
+  opacity: 0.7;
+}
+
+.carbon-arrow {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-left: 2px;
+}
+.arrow-good { color: #34d399; }
+.arrow-bad  { color: #f87171; }
+
+/* Badge */
+.carbon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  width: fit-content;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.badge-good {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
+
+.badge-bad {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+.badge-arrow { font-size: 0.82rem; line-height: 1; }
+.badge-pct   { font-weight: 800; font-size: 0.82rem; }
+.badge-text  { font-weight: 500; opacity: 0.8; font-size: 0.7rem; white-space: nowrap; }
+
+/* Sparkline box */
+.carbon-sparkline-box {
+  margin-top: 4px;
+  padding: 10px 12px 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(52, 211, 153, 0.06);
+  border-radius: 10px;
+}
+
+.carbon-sparkline-box .sparkline-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(110, 231, 183, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+/* ── Forecast row ─────────────────────────────────────── */
+.forecast-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.06), rgba(45, 212, 191, 0.04));
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  border-radius: 10px;
+  cursor: default;
+  animation: forecastFadeIn 0.6s ease-out both;
+}
+
+@keyframes forecastFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.forecast-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.forecast-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+.forecast-value {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #38bdf8;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+
+.forecast-unit {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(125, 211, 252, 0.6);
+}
+
+.forecast-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0e7490;
+  background: rgba(56, 189, 248, 0.10);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.forecast-confidence {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: rgba(125, 211, 252, 0.45);
+  margin-left: auto;
+}
+
+/* Tooltip for forecast row */
+.forecast-row::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: 260px;
+  padding: 10px 14px;
+  background: #1e293b;
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  pointer-events: none;
+  z-index: 20;
+  text-align: center;
+}
+
+.forecast-row:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Caption */
+.carbon-caption {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: rgba(110, 231, 183, 0.45);
+  line-height: 1.5;
+}

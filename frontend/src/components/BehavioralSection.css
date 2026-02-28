@@ -1,0 +1,598 @@
+/* ══════════════════════════════════════════════════════════
+   Behavioral & Engagement KPIs — Section + Shared Cards
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Section ───────────────────────────────────────────── */
+.behavioral-section {
+  margin-top: 48px;
+}
+
+.behavioral-section-title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.behavioral-section-subtitle {
+  margin: 6px 0 28px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.behavioral-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ── Base Card ─────────────────────────────────────────── */
+.beh-card {
+  background: linear-gradient(145deg, #0f1b2d, #0c1524);
+  border: 1px solid rgba(56, 189, 248, 0.10);
+  border-radius: 16px;
+  padding: 26px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.beh-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf, #34d399);
+  opacity: 0.7;
+  border-radius: 16px 16px 0 0;
+}
+
+.beh-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(56, 189, 248, 0.08);
+}
+
+.beh-card-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.beh-card-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ── Value row ─────────────────────────────────────────── */
+.beh-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.beh-value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #e0f2fe;
+  line-height: 1.1;
+}
+
+.beh-arrow {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.arrow-good { color: #34d399; }
+.arrow-bad  { color: #f87171; }
+
+/* ── Sub-value rows ────────────────────────────────────── */
+.beh-sub-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.beh-sub-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(186, 230, 253, 0.45);
+}
+
+.beh-sub-amount {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.beh-sub-amount.teal { color: #2dd4bf; }
+.beh-sub-amount.good { color: #34d399; }
+
+/* ── CO₂ row (nudge card) ─────────────────────────────── */
+.beh-co2-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.06), rgba(45, 212, 191, 0.04));
+  border: 1px solid rgba(52, 211, 153, 0.12);
+  border-radius: 10px;
+}
+
+.beh-co2-icon {
+  font-size: 0.85rem;
+}
+
+.beh-co2-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6ee7b7;
+}
+
+.beh-co2-value {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #34d399;
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.20);
+}
+
+.beh-co2-per {
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: rgba(110, 231, 183, 0.50);
+}
+
+/* ── AI Influence Score Badge ──────────────────────────── */
+.ai-influence-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.07), rgba(99, 102, 241, 0.05));
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 10px;
+  cursor: default;
+  animation: aiInfFadeIn 0.6s ease-out 0.5s both;
+  box-shadow:
+    0 0 18px rgba(56, 189, 248, 0.05),
+    inset 0 0 20px rgba(56, 189, 248, 0.02);
+}
+
+@keyframes aiInfFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ai-inf-icon {
+  font-size: 0.9rem;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.3));
+}
+
+.ai-inf-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+.ai-inf-value {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #38bdf8;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.30);
+}
+
+/* Tooltip for AI influence badge */
+.ai-influence-badge::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: 250px;
+  padding: 9px 13px;
+  background: #1e293b;
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  pointer-events: none;
+  z-index: 20;
+  text-align: center;
+}
+
+.ai-influence-badge:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Formula tooltip ───────────────────────────────────── */
+.beh-formula {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: rgba(125, 211, 252, 0.40);
+  padding: 4px 10px;
+  background: rgba(56, 189, 248, 0.04);
+  border-radius: 6px;
+  cursor: default;
+  width: fit-content;
+}
+
+.beh-formula::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 260px;
+  padding: 8px 12px;
+  background: #1e293b;
+  color: #7dd3fc;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.beh-formula:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ── Sparkline box ─────────────────────────────────────── */
+.beh-sparkline-box {
+  margin-top: 4px;
+  padding: 10px 12px 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(56, 189, 248, 0.06);
+  border-radius: 10px;
+}
+
+.beh-sparkline-box .sparkline-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(125, 211, 252, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+/* ── Caption ───────────────────────────────────────────── */
+.beh-caption {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: rgba(125, 211, 252, 0.40);
+  line-height: 1.5;
+}
+
+/* ── Analytical Insight Row (Participation Card) ───────── */
+.beh-insight-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(16,185,129,0.05));
+  border: 1px solid rgba(34,197,94,0.22);
+  border-radius: 8px;
+  animation: insightFadeIn 0.8s ease-out both;
+  animation-delay: 1.2s;
+  cursor: default;
+}
+@keyframes insightFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.beh-insight-icon {
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.beh-insight-text {
+  font-size: 0.72rem;
+  color: rgba(209,250,229,0.80);
+  line-height: 1.45;
+}
+.beh-insight-value {
+  color: #22c55e;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(34,197,94,0.45);
+}
+/* tooltip */
+.beh-insight-row::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.92);
+  background: #0f1b2d;
+  color: #7dd3fc;
+  font-size: 0.68rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(56,189,248,0.25);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 10;
+}
+.beh-insight-row:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* ══════════════════════════════════════════════════════════
+   Leaderboard Card
+   ══════════════════════════════════════════════════════════ */
+.leaderboard-card {
+  gap: 10px;
+}
+
+.lb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.40);
+  border: 1px solid rgba(56, 189, 248, 0.06);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.lb-row:hover {
+  background: rgba(30, 41, 59, 0.70);
+  border-color: rgba(56, 189, 248, 0.14);
+}
+
+.lb-rank-1 {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(202, 159, 63, 0.04));
+  border-color: rgba(251, 191, 36, 0.14);
+}
+
+.lb-rank-2 {
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.08), rgba(100, 116, 139, 0.04));
+  border-color: rgba(148, 163, 184, 0.10);
+}
+
+.lb-rank-3 {
+  background: linear-gradient(135deg, rgba(194, 120, 62, 0.08), rgba(180, 100, 40, 0.04));
+  border-color: rgba(194, 120, 62, 0.10);
+}
+
+.lb-medal {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.lb-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lb-name {
+  display: block;
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: #e0f2fe;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.lb-stat {
+  position: relative;
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: rgba(186, 230, 253, 0.55);
+  cursor: default;
+  white-space: nowrap;
+}
+
+/* Tooltip for leaderboard stats */
+.lb-stat::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 10px;
+  background: #1e293b;
+  color: #7dd3fc;
+  font-size: 0.62rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.lb-stat:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Score bar */
+.lb-bar-wrap {
+  width: 50px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(56, 189, 248, 0.08);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.lb-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+  animation: lbBarGrow 0.8s ease-out both;
+}
+
+@keyframes lbBarGrow {
+  from { width: 0 !important; }
+}
+
+/* ── Engagement Forecast Panel (Leaderboard) ──────────── */
+.forecast-panel {
+  margin-top: 12px;
+  padding: 12px 14px 10px;
+  background: linear-gradient(135deg, rgba(56,189,248,0.06), rgba(45,212,191,0.04));
+  border: 1px solid rgba(56,189,248,0.18);
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(56,189,248,0.06), inset 0 0 24px rgba(56,189,248,0.03);
+  animation: forecastReveal 0.9s ease-out both;
+  animation-delay: 0.9s;
+}
+@keyframes forecastReveal {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.forecast-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.forecast-icon {
+  font-size: 0.9rem;
+}
+.forecast-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  letter-spacing: 0.02em;
+}
+.forecast-confidence {
+  position: relative;
+  margin-left: auto;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #2dd4bf;
+  background: rgba(45,212,191,0.10);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(45,212,191,0.22);
+  cursor: default;
+}
+.forecast-confidence::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  transform: scale(0.92);
+  background: #0f1b2d;
+  color: #7dd3fc;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(56,189,248,0.20);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 10;
+}
+.forecast-confidence:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.forecast-body {
+  margin: 0;
+  font-size: 0.74rem;
+  color: rgba(186,230,253,0.72);
+  line-height: 1.55;
+}
+.forecast-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56,189,248,0.50), 0 0 20px rgba(56,189,248,0.20);
+  animation: forecastPulse 2.4s ease-in-out infinite;
+}
+@keyframes forecastPulse {
+  0%, 100% { text-shadow: 0 0 10px rgba(56,189,248,0.50), 0 0 20px rgba(56,189,248,0.20); }
+  50%      { text-shadow: 0 0 16px rgba(56,189,248,0.70), 0 0 32px rgba(56,189,248,0.35); }
+}
+
+.forecast-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6rem;
+  color: rgba(125,211,252,0.40);
+  letter-spacing: 0.015em;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .behavioral-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .behavioral-grid {
+    grid-template-columns: 1fr;
+  }
+  .behavioral-section-title {
+    font-size: 1.4rem;
+  }
+  .lb-stats {
+    gap: 4px;
+  }
+}
